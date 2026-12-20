@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 WONDERS - Tourist Ticket Booking</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #176b87;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        nav {
+            background-color: #064663;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .places {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            padding: 10px 20px 25px;
+        }
+
+        .place {
+            background-color: white;
+            width: 220px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 6px #ccc;
+        }
+
+        .place h3 {
+            color: #176b87;
+        }
+
+        .place img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .place button,
+        .book-button {
+            background-color: #176b87;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .place button:hover,
+        .book-button:hover {
+            background-color: #064663;
+        }
+
+        .booking {
+            background-color: white;
+            max-width: 480px;
+            margin: 15px auto 30px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px #ccc;
+        }
+
+        .booking h2 {
+            text-align: center;
+            color: #176b87;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        .book-button {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        #result {
+            display: none;
+            max-width: 480px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #e4f5e9;
+            border: 1px solid #7ab88a;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #064663;
+            color: white;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .place {
+                width: 100%;
+            }
+
+            .booking,
+            #result {
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>7 WONDERS</h1>
+        <p>Plan your trip and book your tickets easily</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+    </nav>
+
+    <section class="intro" id="home">
+        <h50>Choose a place, enter your details and book your ticket.</h50><br>
+    </section>
+
+    <section id="places">
+        <h2 style="text-align:center;">Seven Wonders of the World</h2>
+
+        <div class="places">
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20090529_Great_Wall_8185.jpg?width=400"
+                    alt="Great Wall of China">
+                <h3>Great Wall of China</h3>
+                <p>Explore the famous historic wall of China.</p>
+                <p><b>Ticket: ₹1500</b></p>
+                <button onclick="choosePlace('Great Wall of China')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Al-Khazneh_2%2C_Petra%2C_Jordan.jpg?width=400"
+                    alt="Petra">
+                <h3>Petra</h3>
+                <p>Discover the ancient city carved into rock.</p>
+                <p><b>Ticket: ₹1200</b></p>
+                <button onclick="choosePlace('Petra')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rio_de_Janeiro_-_Cristo_Redentor_01.jpg?width=400"
+                    alt="Christ the Redeemer">
+                <h3>Christ the Redeemer</h3>
+                <p>Visit the famous statue in Brazil.</p>
+                <p><b>Ticket: ₹1800</b></p>
+                <button onclick="choosePlace('Christ the Redeemer')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Machu_Picchu%2C_Peru.jpg?width=400"
+                    alt="Machu Picchu">
+                <h3>Machu Picchu</h3>
+                <p>Explore the ancient Inca city in Peru.</p>
+                <p><b>Ticket: ₹2000</b></p>
+                <button onclick="choosePlace('Machu Picchu')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chichen_Itza_3.jpg?width=400"
+                    alt="Chichen Itza">
+                <h3>Chichen Itza</h3>
+                <p>Discover the ancient Mayan pyramid.</p>
+                <p><b>Ticket: ₹1600</b></p>
+                <button onclick="choosePlace('Chichen Itza')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=400"
+                    alt="Colosseum">
+                <h3>Colosseum</h3>
+                <p>Visit the historic Roman amphitheatre.</p>
+                <p><b>Ticket: ₹1400</b></p>
+                <button onclick="choosePlace('Colosseum')">Select Place</button>
+            </div>
+
+            <div class="place">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_%28Edited%29.jpeg?width=400"
+                    alt="Taj Mahal">
+                <h3>Taj Mahal</h3>
+                <p>Enjoy the beauty of India's famous monument.</p>
+                <p><b>Ticket: ₹500</b></p>
+                <button onclick="choosePlace('Taj Mahal')">Select Place</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <h2>Book Your Ticket</h2>
+
+        <form id="ticketForm">
+
+            <label>Your Name</label>
+            <input type="text" id="customerName" placeholder="Enter your name" required>
+
+            <label>Choose Place</label>
+            <select id="placeName" required>
+                <option value="">Select a place</option>
+                <option>Great Wall of China</option>
+                <option>Petra</option>
+                <option>Christ the Redeemer</option>
+                <option>Machu Picchu</option>
+                <option>Chichen Itza</option>
+                <option>Colosseum</option>
+                <option>Taj Mahal</option>
+            </select>
+
+            <label>Visit Date</label>
+            <input type="date" id="visitDate" required>
+
+            <label>Number of Adults</label>
+            <input type="number" id="adults" min="1" value="1" required>
+
+            <label>Number of Children</label>
+            <input type="number" id="children" min="0" value="0" required>
+
+            <button type="submit" class="book-button">
+                Book Ticket
+            </button>
+
+        </form>
+    </section>
+
+    <section id="result">
+        <h2>Booking Confirmed!</h2>
+        <p id="bookingDetails"></p>
+        <button onclick="window.print()">Print Ticket</button>
+    </section>
+
+    <footer>
+        <p>@7 WONDERS - by Pranesh, Prasanna, Nivish, Nithish, Sanjeevraj</p>
+    </footer>
+
+    <script>
+
+        // Ticket prices
+        let prices = {
+            "Great Wall of China": 1500,
+            "Petra": 1200,
+            "Christ the Redeemer": 1800,
+            "Machu Picchu": 2000,
+            "Chichen Itza": 1600,
+            "Colosseum": 1400,
+            "Taj Mahal": 500,
+        };
+
+        // Escape text before putting it into innerHTML
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // Select place
+        function choosePlace(place) {
+            document.getElementById("placeName").value = place;
+            document.getElementById("booking").scrollIntoView();
+        }
+
+        // Set minimum date
+        let today = new Date();
+        let localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        document.getElementById("visitDate").min = localToday;
+
+        // Booking form
+        document.getElementById("ticketForm").addEventListener("submit",
+            function (event) {
+
+                event.preventDefault();
+
+                let name = document.getElementById("customerName").value.trim();
+                let place = document.getElementById("placeName").value;
+                let date = document.getElementById("visitDate").value;
+                let adults = Number(document.getElementById("adults").value);
+                let children = Number(document.getElementById("children").value);
+
+                if (name === "") {
+                    alert("Please enter your name.");
+                    return;
+                }
+
+                if (adults < 1 || children < 0 ||
+                    !Number.isInteger(adults) ||
+                    !Number.isInteger(children)) {
+                    alert("Please enter valid ticket numbers.");
+                    return;
+                }
+
+                // Calculate ticket amount
+                let adultPrice = prices[place] * adults;
+                let childPrice = (prices[place] / 2) * children;
+                let total = adultPrice + childPrice;
+
+                // Generate booking ID
+                let bookingId = "7W" +
+                    Math.floor(Math.random() * 90000 + 10000);
+
+                let booking = {
+                    id: bookingId,
+                    name: name,
+                    place: place,
+                    date: date,
+                    adults: adults,
+                    children: children,
+                    total: total
+                };
+
+                // Save booking (a storage problem must not block the confirmation)
+                try {
+                    let oldBookings = JSON.parse(
+                        localStorage.getItem("travelBookings") || "[]"
+                    );
+
+                    oldBookings.push(booking);
+
+                    localStorage.setItem(
+                        "travelBookings",
+                        JSON.stringify(oldBookings)
+                    );
+                } catch (error) {
+                    console.error("Could not save booking:", error);
+                }
+
+                // Display confirmation
+                let details =
+                    "Booking ID: " + bookingId + "<br>" +
+                    "Name: " + escapeHtml(name) + "<br>" +
+                    "Place: " + place + "<br>" +
+                    "Visit Date: " + date + "<br>" +
+                    "Adults: " + adults + "<br>" +
+                    "Children: " + children + "<br>" +
+                    "Adult Amount: ₹" + adultPrice + "<br>" +
+                    "Children Amount: ₹" + childPrice + "<br>" +
+                    "Total Amount: ₹" + total;
+
+                document.getElementById("bookingDetails").innerHTML =
+                    details;
+
+                document.getElementById("result").style.display = "block";
+
+                document.getElementById("result").scrollIntoView();
+            });
+
+    </script>
+
+</body>
+
+</html>
